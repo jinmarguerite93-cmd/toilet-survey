@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>厕所清洁问卷</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .question label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        .radio-option input {
+            margin-right: 8px;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .qr-code {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+            border: 5px solid #ddd;
+            border-radius: 5px;
+        }
+        .instructions {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>厕所清洁状况问卷</h1>
+
+        <form id="toiletForm">
+            <!-- Question 1: Propreté -->
+            <div class="question">
+                <label>1. 厕所是否干净？</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="clean_yes" name="clean" value="是" required>
+                        <label for="clean_yes">是</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="clean_no" name="clean" value="否">
+                        <label for="clean_no">否</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2: Papier toilette -->
+            <div class="question">
+                <label>2. 是否有卫生纸？</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="toilet_paper_yes" name="toilet_paper" value="是" required>
+                        <label for="toilet_paper_yes">是</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="toilet_paper_no" name="toilet_paper" value="否">
+                        <label for="toilet_paper_no">否</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3: Savon -->
+            <div class="question">
+                <label>3. 是否有肥皂？</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="soap_yes" name="soap" value="是" required>
+                        <label for="soap_yes">是</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="soap_no" name="soap" value="否">
+                        <label for="soap_no">否</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4: Odeur -->
+            <div class="question">
+                <label>4. 是否有不愉快的气味？</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="smell_yes" name="smell" value="是" required>
+                        <label for="smell_yes">是</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="smell_no" name="smell" value="否">
+                        <label for="smell_no">否</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">提交</button>
+        </form>
+
+        <div class="qr-code">
+            <h3>扫描二维码参与问卷</h3>
+            <img id="qrCode" src="" alt="QR Code">
+            <p class="instructions">将此二维码分享给他人，让他们也能参与评分</p>
+        </div>
+    </div>
+
+    <script>
+        // Générer le QR code (utilise une API gratuite)
+        function generateQRCode() {
+            const formUrl = window.location.href;
+            const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(formUrl)}`;
+            document.getElementById('qrCode').src = qrCodeUrl;
+        }
+
+        // Gérer la soumission du formulaire
+        document.getElementById('toiletForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Récupérer les valeurs
+            const clean = document.querySelector('input[name="clean"]:checked').value;
+            const toiletPaper = document.querySelector('input[name="toilet_paper"]:checked').value;
+            const soap = document.querySelector('input[name="soap"]:checked').value;
+            const smell = document.querySelector('input[name="smell"]:checked').value;
+
+            // Envoyer à FormSubmit.co (remplacez par votre email)
+            const form = e.target;
+            const formData = new FormData(form);
+            formData.append('_captcha', 'false'); // Désactive la vérification captcha
+
+            fetch('https://formsubmit.co/email@domaine.com', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('感谢您的反馈！');
+                    form.reset();
+                } else {
+                    alert('提交失败，请重试');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('提交失败，请检查网络连接');
+            });
+        });
+
+        // Générer le QR code au chargement
+        window.onload = generateQRCode;
+    </script>
+</body>
+</html>
